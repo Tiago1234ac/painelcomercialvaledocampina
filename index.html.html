@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vale do Campina · Painel comercial</title>
+<meta name="claude:search" content="Painel comercial de um chalé de temporada: tabela de preços por tipo de data, calendário anual de tarifas, agenda de eventos da região, comparação com concorrentes, calculadora de site próprio contra Airbnb, projeção de receita em três cenários, plano de marketing, checklist de operação e registro de reservas. Visual creme e verde-mata com títulos em serifa, no estilo do site do chalé. Também chamado de revenue management ou painel de hospedagem.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#f6efe6,#151e1a);--paper2:light-dark(#efe6d9,#1c2722);--card:light-dark(#fbf8f3,#212e28);
+--head:light-dark(#283a31,#f1e7d7);--ink:light-dark(#2b3530,#e6dfd3);--muted:light-dark(#5f6a63,#a8b2aa);
+--line:light-dark(rgba(40,58,49,.16),rgba(246,239,230,.14));--bronze:light-dark(#8a6b42,#d9bd8c);
+--forest:#283a31;--forest2:#34493e;--gold:#e5cfa6;--bad:light-dark(#9c4a35,#e79a84);--good:light-dark(#2f6b4a,#8fd0a8);
+--bar:light-dark(#34493e,#9fc0ab);--bar2:light-dark(#9db0a2,#4f6658);
+--display:"Cormorant Garamond",Georgia,serif;--body:"Jost","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:500;color:var(--head);margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--forest);color:#f6efe6}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{width:38px;height:auto;filter:brightness(0) invert(.93) sepia(.2)}
+.brand b{font-family:var(--display);font-size:25px;font-weight:600;line-height:1}
+.brand span{display:block;font-size:13px;color:#c9b48d}
+#sync{font-size:13px;color:#c6d0c8;display:flex;align-items:center;gap:8px;text-align:right;margin:0}
+#sync i{width:8px;height:8px;border-radius:50%;background:#c9b48d;flex:none}
+#sync.ok i{background:#8fd0a8}#sync.warn i{background:#e79a84}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#resumo"><img src="logo.png" alt=""><div><b>Vale do Campina</b><span>Painel comercial · preços, eventos, concorrência e projeção</span></div></a>
+    <p id="sync" aria-live="polite"><i></i><span>Conectando…</span></p>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--forest);color:#f6efe6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:stretch;padding-block:clamp(28px,5vw,56px)}
+.hero h1{color:#f6efe6;font-size:clamp(34px,4.6vw,54px);margin:6px 0 16px}
+.hero h1 em{color:var(--gold)}
+.hero .lbl{color:#e5cfa6;font-size:15px;margin:0}
+.hero p.sub{color:rgba(246,239,230,.86);max-width:60ch;margin:0 0 24px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));column-gap:18px;border-top:1px solid rgba(246,239,230,.22)}
+.kpis div{padding:16px 0 4px}
+.kpis b{display:block;font-size:clamp(22px,2.1vw,30px);font-weight:500;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpis span{font-size:13px;color:rgba(246,239,230,.75);line-height:1.35;display:block;margin-top:4px}
+.photo{border-radius:10px;overflow:hidden;min-height:260px;background:var(--forest2);position:relative;margin:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(20,30,25,.78));font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{min-height:200px;order:-1}}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <p class="lbl">Recomendação para 2027 · preço para até 2 pessoas, venda direta</p>
+      <h1 id="h1">Diária de <em id="hSem">R$ 460</em> na semana e <em id="hFds">R$ 590</em> no fim de semana</h1>
+      <p class="sub">Com feriados e alta temporada, a projeção realista fecha 2027 em cerca de <b id="hNoites">—</b> noites vendidas, ou <b id="hOcup">—</b> de ocupação. Depois da taxa do Airbnb, limpeza, energia, internet e R$ 100 por mês de mídia, sobram <b id="hSobra">—</b> no ano.</p>
+      <div class="kpis">
+        <div><b id="kBruto">—</b><span>receita bruta 2027 (cenário realista)</span></div>
+        <div><b id="kRes">—</b><span>sobra depois de taxas e custos</span></div>
+        <div><b id="kAdr">—</b><span>diária média vendida</span></div>
+        <div><b id="kBe">—</b><span>noites por mês para pagar os custos fixos</span></div>
+      </div>
+    </div>
+    <figure class="photo"><img src="fotos/chale-entardecer.jpg" alt="O chalé de madeira e vidro ao entardecer, entre as árvores" onerror="this.remove()"><figcaption>O chalé ao entardecer · Rio Campina, Bodoquena (MS)</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.tabs a{flex:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--head);text-decoration:none;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs a:hover{border-color:var(--head)}
+.tabs a[aria-current=page]{background:var(--forest);border-color:var(--forest);color:#f6efe6}
+.view{padding-block:clamp(32px,5vw,56px)}
+.view[hidden]{display:none}
+.vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.vh h2{font-size:clamp(34px,4vw,48px)}
+.vh p{margin:0;color:var(--muted);max-width:62ch}
+@media(max-width:820px){.vh{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,24px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.mt{margin-top:16px}
+h3{font-size:28px;margin-bottom:10px}
+.note{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500}
+tfoot th{font-size:15px;color:var(--head);font-weight:600}
+td.r,th.r{text-align:right}
+input,select{font:16px var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus,select:focus{outline:2px solid var(--bronze);outline-offset:1px}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid var(--forest);background:var(--forest);color:#f6efe6;font:500 15px var(--body);cursor:pointer;min-height:44px;text-decoration:none}
+.btn.line{background:transparent;color:var(--head);border-color:var(--line)}
+.btn:hover{filter:brightness(1.1)}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;min-width:44px;min-height:44px}
+.x:hover{color:var(--bad)}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--paper2);color:var(--muted);white-space:nowrap}
+.pill.hi{background:var(--forest);color:#f6efe6}.pill.md{background:light-dark(#e6d3ad,#4f4a34);color:light-dark(#3b2f1b,#f1e7d7)}
+.ro .edit{pointer-events:none;opacity:.6}
+.an{border-left:3px solid var(--bronze);background:var(--paper2);border-radius:0 10px 10px 0;padding:16px 20px}
+.an h3{font-size:24px}
+.an p{margin:0 0 10px}.an p:last-child{margin:0}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font-size:13px;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{width:16px;height:14px;border-radius:3px;border:1px solid var(--line)}
+.empty{color:var(--muted);font-style:italic;padding:14px 0}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:end}
+.form .w2{grid-column:span 2}
+@media(max-width:600px){.form .w2{grid-column:auto}}
+</style>
+<nav class="tabs" aria-label="Seções do painel">
+  <div class="wrap" id="tabs">
+    <a href="#resumo">Resumo</a>
+    <a href="#precos">Preços</a>
+    <a href="#calendario">Calendário</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#concorrencia">Concorrência</a>
+    <a href="#canais">Site × Airbnb</a>
+    <a href="#projecao">Projeção</a>
+    <a href="#marketing">Marketing</a>
+    <a href="#operacao">Operação</a>
+    <a href="#reservas">Reservas</a>
+  </div>
+</nav>
+
+<main>
+<!-- ===================== RESUMO ===================== -->
+<style>
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--forest);color:#f6efe6;display:grid;place-items:center;font-weight:600}
+.steps b{color:var(--head)}
+.dec{display:grid;gap:4px;align-content:start}
+.dec b{font-family:var(--display);font-size:24px;font-weight:600;color:var(--head);line-height:1.15}
+.dec p{margin:0;color:var(--muted);font-size:15px}
+.dec .big{font-size:34px;font-family:var(--body);font-weight:500;color:var(--bronze);font-variant-numeric:tabular-nums}
+</style>
+<section class="view wrap" id="v-resumo" data-v="resumo">
+  <div class="vh">
+    <div><h2>O que decidir agora</h2></div>
+    <p>A inauguração é em 19/12. Quatro decisões resolvem a maior parte do preço. O resto do painel serve para acompanhar a operação e ajustar depois dos primeiros 60 dias.</p>
+  </div>
+  <div class="grid2">
+    <div class="card dec"><span class="big" id="rTab">R$ 460 / 590</span><b>Tabela-base para casal</b><p>Semana (dom–qui) e fim de semana (sex e sáb). Do 3º ao 6º hóspede, <span id="rExtra">R$ 60</span> por pessoa por noite. Uma família de 6 paga <span id="rF6">—</span> no fim de semana, abaixo da casa para 6 do Recanto 3ELLL's (R$ 850 com café).</p></div>
+    <div class="card dec"><span class="big"><span id="rTx">16%</span> e <span id="rMk">+19%</span></span><b>Airbnb mais caro que o site</b><p>O Airbnb fica com 16% de cada reserva no Brasil. Para o chalé receber o mesmo valor, o preço lá precisa ser 19% maior. O site e o WhatsApp ficam com o “melhor preço”.</p></div>
+    <div class="card dec"><span class="big">2 · 3 · 4</span><b>Mínimo de noites</b><p>2 noites no fim de semana e na alta temporada, 3 nos feriados prolongados e no Réveillon, 4 no Carnaval. Evita vender o sábado sozinho e ficar com a sexta vazia.</p></div>
+    <div class="card dec"><span class="big" id="rOc">35%</span><b>Meta realista de ocupação no 1º ano</b><p>Cerca de 1 noite em cada 3. Os hotéis de Bonito tiveram média de 53% em 2025, com anos de mercado e avaliações. Um chalé novo a 77 km de lá começa abaixo disso.</p></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>Próximos passos</h3>
+      <ol class="steps">
+        <li><div><b>Até 18/12:</b> ligar para os 8 da lista de espera com a diária de inauguração (<span id="rLanc">R$ 490</span>, noites de 19 a 22/12) e prioridade no Natal e no Réveillon. Registrar cada retorno em Reservas › Lista de espera.</div></li>
+        <li><div><b>Airbnb:</b> publicar com preço do site +19%, taxa de limpeza e mínimo de noites. Nas 5 primeiras reservas, dá para usar +10% e ganhar avaliações mais rápido.</div></li>
+        <li><div><b>Mídia:</b> R$ 100 por mês em impulsionamento no Instagram, concentrados nas 3 semanas antes de cada feriado. O plano está na aba Marketing.</div></li>
+        <li><div><b>Operação:</b> fechar os itens críticos da aba Operação antes da primeira estadia, principalmente a segurança do acesso ao rio e o estado da estrada depois das chuvas de novembro.</div></li>
+        <li><div><b>Toda segunda:</b> cotar 5 concorrentes para o próximo sábado e o próximo feriado. Em fevereiro, rever a tabela com a ocupação real.</div></li>
+      </ol>
+    </div>
+    <div class="card an" style="border-radius:0 10px 10px 0">
+      <h3>Minha leitura do negócio</h3>
+      <p><b>O produto é forte e raro na cidade.</b> Bodoquena tem pousadas com café e balneário (R$ 450 a R$ 500 para casal), mas quase nenhuma casa inteira à beira-rio com cachoeira privativa. O Vale compete por privacidade, não por serviço.</p>
+      <p><b>A demanda é de fim de semana e feriado.</b> Quase toda a receita virá de sextas, sábados, feriados prolongados e férias. Dia de semana fora da temporada vende pouco em qualquer preço: ali, a estratégia é estadia longa com desconto, não diária barata.</p>
+      <p><b>O 1º ano é de reputação.</b> As 15 primeiras avaliações valem mais que R$ 50 a mais na diária. Por isso: preço de lançamento, Airbnb como vitrine e cuidado máximo com limpeza e acolhimento.</p>
+      <p><b>O maior risco é operacional, não de preço:</b> segurança no rio com crianças, acesso pela estrada rural em época de chuva e internet. Um problema desses vira avaliação ruim, e avaliação ruim derruba a ocupação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PREÇOS ===================== -->
+<style>
+.tiers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--card);display:grid;gap:8px;align-content:start}
+.tier h4{margin:0;font:600 16px var(--body);color:var(--head);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tier .when{font-size:13px;color:var(--muted);margin:-6px 0 0}
+.tier .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.tier .row span:first-child{color:var(--muted)}
+.tier .in{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.tier .in input{font-size:22px;font-weight:500;padding:6px 10px}
+.tier.hi{background:light-dark(#f3e8d4,#2b3328);border-color:rgba(166,135,90,.5)}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--line);flex:none}
+.fees{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}
+</style>
+<section class="view wrap" id="v-precos" data-v="precos" hidden>
+  <div class="vh">
+    <div><h2>Tabela de preços</h2></div>
+    <p>Edite qualquer valor: calendário, calculadora e projeção se atualizam na hora, e o valor fica salvo para quem abrir o painel. Os preços são para até 2 pessoas, na venda direta (site e WhatsApp). O valor do Airbnb já aparece com o acréscimo.</p>
+  </div>
+  <div class="tiers" id="tierCards"></div>
+  <div class="fees">
+    <div class="card"><label for="fExtra">Hóspede extra (3º ao 6º), por noite</label><input class="edit" id="fExtra" data-k="extra" type="number" inputmode="numeric" min="0" step="5"></div>
+    <div class="card"><label for="fLimp">Taxa de limpeza, por estadia</label><input class="edit" id="fLimp" data-k="limpeza" type="number" inputmode="numeric" min="0" step="10"></div>
+    <div class="card"><label for="fMk">Acréscimo no preço do Airbnb (%)</label><input class="edit" id="fMk" data-k="p.markup" type="number" inputmode="decimal" min="0" step="1"><p class="note" style="margin:6px 0 0">19% devolve os 16% da taxa.</p></div>
+    <div class="card"><label for="fTx">Taxa que o Airbnb cobra (%)</label><input class="edit" id="fTx" data-k="p.taxaAirbnb" type="number" inputmode="decimal" min="0" step=".5"><p class="note" style="margin:6px 0 0">No Brasil: 16%, descontada do anfitrião.</p></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card an" style="border-radius:0 10px 10px 0">
+      <h3>Por que estes valores</h3>
+      <p><b>Semana R$ 460:</b> fica entre os quartos de casal das pousadas de natureza da cidade (R$ 450 a R$ 500, com café) e a diária média dos hotéis 4 estrelas de Bonito (R$ 601). Sem café, o Vale entrega casa inteira, cozinha e cachoeira só para o hóspede.</p>
+      <p><b>Fim de semana R$ 590:</b> abaixo das cabanas e pousadas rurais premium de Bonito (R$ 710 a R$ 750) e das cabanas de Camisão (R$ 750 a R$ 800). O Vale ainda não tem avaliações para cobrar o mesmo.</p>
+      <p><b>Hóspede extra R$ 60:</b> com ele, a família de 4 paga R$ 710 e a de 6 paga R$ 830 no fim de semana, abaixo do quarto para 4 do Refúgio Canaã (R$ 900) e da casa para 6 do Recanto 3ELLL's (R$ 850).</p>
+    </div>
+    <div class="card">
+      <h3>Quando mexer no preço</h3>
+      <p><b>Subir 5–10%</b> se um fim de semana estiver vendido com mais de 3 semanas de antecedência, ou se as 3 últimas consultas do mesmo período viraram reserva.</p>
+      <p><b>Baixar só a noite solta</b> (até −15%) quando sobrar uma noite entre duas reservas, a menos de 7 dias. Nunca a tabela toda.</p>
+      <p><b>Estadia longa no meio da semana:</b> a partir de 4 noites de dom a qui, até 15% de desconto. É o jeito de vender a noite mais difícil sem baixar a tabela.</p>
+      <p style="margin-top:14px"><button class="btn line edit" id="resetP" type="button">Voltar para os preços sugeridos</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALENDÁRIO ===================== -->
+<style>
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.mo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.mo h4{margin:0 0 8px;font-family:var(--display);font-size:24px;font-weight:500;color:var(--head)}
+.mo h4 span{color:var(--bronze)}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.g7 .dw{text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+.d{border-radius:5px;padding:3px 0 2px;text-align:center;font-size:13px;line-height:1.15;border:1px solid transparent;font-variant-numeric:tabular-nums;cursor:default;position:relative}
+.d small{display:block;font-size:10.5px;opacity:.85}
+.d.past{opacity:.25}
+.t-semana{background:light-dark(#fff,#26342d)}
+.t-fds{background:light-dark(#ece6db,#2f3e35)}
+.t-alta_semana{background:light-dark(#efe1c6,#3d3f30)}
+.t-alta_fds{background:light-dark(#e2cca2,#4f4a34)}
+.t-feriado{background:light-dark(#cfae74,#6b5a35);color:light-dark(#2b2418,#f6efe6)}
+.t-esp{background:var(--forest);color:#f6efe6;border-color:rgba(229,207,166,.5)}
+.d.bk{text-decoration:line-through;outline:2px dashed var(--bad);outline-offset:-2px}
+.d.ev::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--bad)}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--forest);color:#f6efe6;padding:8px 12px;border-radius:8px;font-size:13px;max-width:280px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#tip[hidden]{display:none}
+</style>
+<section class="view wrap" id="v-calendario" data-v="calendario" hidden>
+  <div class="vh">
+    <div><h2>Calendário de tarifas</h2></div>
+    <p>Preço sugerido por noite (venda direta, até 2 pessoas), de 19/12/2026 a 31/12/2027. Passe o mouse ou toque num dia para ver a regra. Noites já reservadas aparecem riscadas; o ponto vermelho marca evento na região.</p>
+  </div>
+  <div class="lg" id="legend"></div>
+  <div class="months" id="months"></div>
+  <div class="card mt">
+    <h3>Datas especiais</h3>
+    <div class="scroll"><table class="stack" id="specTable"><thead><tr><th>Período (noites)</th><th>Data</th><th>Faixa</th><th class="r">Direto</th><th class="r">Airbnb</th><th class="r">Mín. noites</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">A alta temporada segue o calendário oficial do COMTUR de Bonito para 2027: 106 dias, em 10 períodos. Em 2027, 11/10 (Divisão de MS) cai numa segunda e 12/10 numa terça: é o feriado mais longo do ano para quem mora no estado.</p>
+  </div>
+</section>
+
+<!-- ===================== EVENTOS ===================== -->
+<style>
+.evm{margin-top:22px}
+.evm h4{font-family:var(--display);font-size:26px;font-weight:500;color:var(--head);margin:0 0 6px}
+.ev{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.ev .dt{font-variant-numeric:tabular-nums;font-weight:500;color:var(--head)}
+.ev .nm b{color:var(--head)}
+.ev .nm small{display:block;color:var(--muted);font-size:14px}
+.ev .st{font-size:13px;color:var(--muted);text-align:right}
+@media(max-width:600px){.ev{grid-template-columns:1fr}.ev .st{text-align:left}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--head);font:500 14px var(--body);cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--forest);color:#f6efe6;border-color:var(--forest)}
+</style>
+<section class="view wrap" id="v-eventos" data-v="eventos" hidden>
+  <div class="vh">
+    <div><h2>Eventos de Bodoquena e região</h2></div>
+    <p>Feriados, alta temporada, festas e provas esportivas de dezembro de 2026 a dezembro de 2027. Para cada um: o impacto esperado no chalé e o que fazer. Datas marcadas “a confirmar” precisam ser checadas com a prefeitura ou o organizador.</p>
+  </div>
+  <div class="grid2">
+    <div class="card an" style="border-radius:0 10px 10px 0">
+      <h3>O que de fato enche o chalé</h3>
+      <p><b>1. Feriados prolongados e férias.</b> São 106 dias de alta temporada oficial em 2027 e respondem pela maior parte da receita projetada. Preço alto e mínimo de noites.</p>
+      <p><b>2. Provas esportivas em Bodoquena.</b> O Trail Run Serra da Bodoquena (11/09/2027, no Refúgio Canaã) traz atletas e acompanhantes de fora que precisam dormir na cidade. Vale preço de evento e divulgação direcionada.</p>
+      <p><b>3. Eventos grandes em Bonito.</b> O Festival de Inverno de Bonito teve mais de 100 mil presenças em 2026. Quando Bonito lota, a procura transborda para Bodoquena.</p>
+      <p><b>4. Festas locais</b> (Santos Reis, aniversário da cidade, Padroeira) atraem mais gente da região que volta no mesmo dia. Bom para conteúdo no Instagram; pouco efeito na diária.</p>
+    </div>
+    <div class="card">
+      <h3>Atenção para dezembro de 2026</h3>
+      <p>A prefeitura de Bodoquena cancelou o Réveillon Luzes de Bodoquena 2026 por causa dos estragos das chuvas em ruas, pontes e estradas rurais. Os eventos de Natal foram mantidos.</p>
+      <p>Por isso, o Réveillon 2026 do chalé está com preço um pouco menor que o de 2027 (<b id="rv26">R$ 950</b>), vendido como “virada tranquila na natureza”, perto da festa de Bonito. Antes da inauguração, vale também conferir a estrada até o chalé.</p>
+      <div class="lg" style="margin:14px 0 0"><span><span class="pill hi">Muito alto</span></span><span><span class="pill md">Alto</span></span><span><span class="pill">Médio</span></span><span>= impacto esperado na procura pelo chalé</span></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <div class="chips" id="evChips"></div>
+    <div id="evList"></div>
+  </div>
+</section>
+
+<!-- ===================== CONCORRÊNCIA ===================== -->
+<style>
+.grp{margin:18px 0 6px;font:600 14px var(--body);color:var(--head);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grp span{font-weight:400;color:var(--muted)}
+.br{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:10px;align-items:center;padding:3px 0}
+.br .nm{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.br .nm small{display:block;color:var(--muted);font-size:12px}
+.trk{position:relative;height:22px}
+.bar{position:absolute;left:0;top:3px;height:16px;border-radius:3px;background:var(--bar2)}
+.bar.hi{background:var(--bar)}
+.bar b{position:absolute;left:calc(100% + 6px);top:-2px;font-size:13px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ref{position:absolute;top:0;bottom:0;border-left:2px dashed var(--bronze);pointer-events:none}
+.reflbl{position:absolute;top:-22px;transform:translateX(-50%);font-size:12px;color:var(--bronze);white-space:nowrap;font-weight:600}
+.axis{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:10px;margin-top:34px}
+@media(max-width:600px){.br,.axis{grid-template-columns:minmax(0,120px) minmax(0,1fr)}}
+</style>
+<section class="view wrap" id="v-concorrencia" data-v="concorrencia" hidden>
+  <div class="vh">
+    <div><h2>Onde o Vale se posiciona</h2></div>
+    <p>Preço por noite como cada lugar anuncia, cotado em dezembro de 2026. As linhas tracejadas são as diárias do Vale no site. Barras escuras são os concorrentes mais parecidos: chalé, cabana ou natureza com privacidade.</p>
+  </div>
+  <div class="chips" id="grpChips"></div>
+  <div class="card"><div id="compChart"></div></div>
+  <div class="grid3 mt">
+    <div class="card"><h3>Bodoquena é o piso</h3><p>Os hotéis da cidade saem por R$ 370 a R$ 400 o casal. As pousadas de natureza cobram R$ 450 a R$ 500, já com café e balneário. Os comparáveis diretos são o <b>Refúgio Canaã</b> e o <b>Recanto 3ELLL's</b>, que fica no mesmo Rio Campina e aluga uma casa para 6 por R$ 850 no fim de semana.</p></div>
+    <div class="card"><h3>Bonito e Camisão mostram o teto</h3><p>Cabanas e pousadas rurais premium de Bonito partem de R$ 710 a R$ 750, e as cabanas de Camisão, de R$ 750 a R$ 800. Esse é o patamar para onde o Vale pode subir com boas avaliações, fotos profissionais e algum diferencial (ofurô, fogueira, café da manhã opcional).</p></div>
+    <div class="card"><h3>Família é a vantagem</h3><p>Em Bonito, uma família de 4 precisa de 2 quartos, ou de um quarto para 4 a partir de R$ 750. No Vale, a mesma família paga <b id="fam4">—</b> no fim de semana, com casa inteira e cozinha. Vale destacar isso no anúncio.</p></div>
+  </div>
+  <div class="card mt">
+    <h3>Como ler estes números</h3>
+    <p>Preços dos próprios sites (Refúgio Canaã, Recanto 3ELLL's, Holmy) foram conferidos em 13/12/2026. Os de hotéis vêm de buscadores com data de referência (Decolar, Hoteis.com, Kayak) ou de guias com valores “a partir de” (Melhores Destinos), e podem mudar com a data da estadia. Quase todos incluem café da manhã; o Vale não inclui. O Alma Chalé, em Camisão, está com o site fora do ar e o preço não pôde ser atualizado. Os anúncios de chalés do Airbnb em Bodoquena só mostram preço com datas: cote-os pelo Monitor de preços, na aba Reservas.</p>
+  </div>
+</section>
+
+<!-- ===================== CANAIS ===================== -->
+<style>
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:600px){.calc{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.vs{grid-template-columns:1fr}}
+.ch{border-radius:10px;padding:18px;border:1px solid var(--line)}
+.ch.site{background:var(--forest);color:#f6efe6;border-color:var(--forest)}
+.ch h4{margin:0 0 8px;font:600 16px var(--body)}
+.ch .l{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(127,127,127,.25);font-variant-numeric:tabular-nums;font-size:15px}
+.ch .l.t{border:0;font-size:18px;font-weight:600;padding-top:10px}
+.ch .l span:first-child{color:var(--muted)}
+.ch.site .l span:first-child{color:#c6d0c8}
+.rule{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule i{font-style:normal;font-weight:700;color:var(--bronze);font-size:18px}
+.eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.eq div{background:var(--paper2);border-radius:8px;padding:12px;text-align:center}
+.eq b{display:block;font-size:24px;font-weight:500;color:var(--head);font-variant-numeric:tabular-nums}
+.eq span{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.eq{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-canais" data-v="canais" hidden>
+  <div class="vh">
+    <div><h2>Site mais barato, Airbnb mais caro</h2></div>
+    <p>A estratégia faz sentido. O ponto é a conta: o Airbnb cobra 16%, mas o preço lá precisa subir 19% para o chalé receber o mesmo que na venda direta.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>16% ou 19%?</h3>
+      <p>A <b>taxa</b> do Airbnb é de <b>16%</b>, descontada do valor que o hóspede paga. O <b>acréscimo</b> no preço é que precisa ser de <b>19%</b>, porque os 16% saem do preço já aumentado:</p>
+      <div class="eq">
+        <div><b>R$ 460</b><span>no site, você recebe R$ 460</span></div>
+        <div><b>R$ 535</b><span>Airbnb +16%: você recebe R$ 449</span></div>
+        <div><b>R$ 548</b><span>Airbnb +19%: você recebe R$ 460</span></div>
+      </div>
+      <p class="note">Conta: 460 ÷ (1 − 0,16) = 548. Por isso, nesta tabela, o preço do Airbnb é o do site +19%, arredondado para cima de 5 em 5 reais.</p>
+      <h3 style="margin-top:18px">Calculadora de uma estadia</h3>
+      <div class="calc">
+        <div><label for="cTier">Faixa de preço</label><select id="cTier"></select></div>
+        <div><label for="cN">Noites</label><input id="cN" type="number" min="1" value="2" inputmode="numeric"></div>
+        <div><label for="cG">Hóspedes</label><select id="cG"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      </div>
+      <div class="vs" id="calcOut"></div>
+      <p id="calcDiff"></p>
+    </div>
+    <div class="card">
+      <h3>Como operar os dois canais</h3>
+      <div class="rule"><i>1</i><div><b>O Airbnb é a vitrine; o site e o WhatsApp fecham a venda.</b> No primeiro ano, quase ninguém conhece o Vale: o Airbnb traz descoberta e avaliações que dão confiança. O site converte quem chega pelo Instagram, pela lista de espera e quem volta.</div></div>
+      <div class="rule"><i>2</i><div><b>No lançamento, acréscimo menor por pouco tempo.</b> Até as 5 primeiras avaliações, use +10% no Airbnb (ou a promoção para anúncio novo do próprio Airbnb). Anúncio novo e caro demora a aparecer na busca. Depois, suba para +19%.</div></div>
+      <div class="rule"><i>3</i><div><b>Não puxe para fora quem veio do Airbnb.</b> Ter preço menor no próprio site é normal. Mas pedir, pelo chat do Airbnb, que o hóspede pague por fora fere as regras da plataforma e pode suspender o anúncio. No check-out, entregue um cartão com o Instagram: a próxima estadia pode ser direta.</div></div>
+      <div class="rule"><i>4</i><div><b>A venda direta tem custos que o Airbnb cobre.</b> Pix não tem taxa, mas cartão custa de 3% a 5%. Sem o seguro do Airbnb, peça sinal de 50%, deixe as regras por escrito e cobre caução para danos.</div></div>
+      <div class="rule"><i>5</i><div><b>Booking fica para depois.</b> Só vale se a ocupação no meio da semana ficar baixa. Mais um canal exige calendário sincronizado para não vender a mesma noite duas vezes.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJEÇÃO ===================== -->
+<style>
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin-bottom:16px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 16px;border-radius:999px;font:500 15px var(--body);color:var(--head);cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--forest);color:#f6efe6}
+.pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.pk div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.pk b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:500;color:var(--head);font-variant-numeric:tabular-nums;line-height:1.15}
+.pk span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:230px;padding-top:20px;border-bottom:1px solid var(--line)}
+.col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.col i{display:block;width:62%;border-radius:3px 3px 0 0}
+.col i.us{background:var(--bar)}
+.col i.rs{position:absolute;left:12%;right:12%;height:0;border-top:3px solid var(--bad)}
+.col span{position:absolute;top:-18px;font-size:11px;color:var(--muted);white-space:nowrap}
+.ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--muted);margin-top:6px}
+.flow .fr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 96px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.flow .fb{height:16px;border-radius:3px;background:var(--bar2)}
+.flow .fr.s .fb{background:var(--bar)}
+.flow .fr b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+@media(max-width:600px){.flow .fr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 80px}}
+.prem{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+details.card summary{cursor:pointer;font-family:var(--display);font-size:26px;color:var(--head);list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";color:var(--bronze)}
+details[open].card summary::after{content:"–"}
+.oc input{padding:6px 8px;min-height:40px;text-align:right;width:84px;display:inline-block}
+</style>
+<section class="view wrap" id="v-projecao" data-v="projecao" hidden>
+  <div class="vh">
+    <div><h2>Projeção 2027</h2></div>
+    <p>A ocupação é estimada por tipo de noite, não por mês: uma terça de março e um sábado de Carnaval vendem de jeitos muito diferentes. A receita bruta soma diárias, hóspedes extras e taxa de limpeza. A sobra desconta taxas, limpeza, consumo, custos fixos, mídia e imposto.</p>
+  </div>
+  <div class="seg" id="scen" role="group" aria-label="Cenário">
+    <button type="button" data-s="C" aria-pressed="false">Conservador</button>
+    <button type="button" data-s="R" aria-pressed="true">Realista</button>
+    <button type="button" data-s="O" aria-pressed="false">Otimista</button>
+  </div>
+  <div class="pk" id="projK"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="font-size:24px">Receita bruta e sobra por mês</h3>
+      <div class="lg" style="margin:4px 0 0"><span><i style="background:var(--bar)"></i>Receita bruta</span><span><i style="border:0;border-top:3px solid var(--bad);height:3px;border-radius:0"></i>Sobra depois de custos</span></div>
+      <div class="cols" id="projCols"></div>
+      <div class="ml" id="projMl"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:24px">Para onde vai o dinheiro no ano</h3>
+      <div class="flow" id="flow"></div>
+      <p class="note" style="margin-top:10px"><b>Airbnb e cartão</b> é o que fica com os canais de venda: os 16% do Airbnb nas reservas feitas lá e a taxa da maquininha ou do link nas reservas diretas pagas no cartão. Pix não tem taxa.</p>
+    </div>
+  </div>
+  <div class="card mt">
+    <div class="scroll"><table id="projTable"><thead><tr><th>Mês</th><th class="r">Noites</th><th class="r">Ocupação</th><th class="r">Diária média</th><th class="r">Receita bruta</th><th class="r">Airbnb e cartão</th><th class="r">Custos</th><th class="r">Sobra</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  </div>
+  <div class="grid2 mt">
+    <div class="card an" style="border-radius:0 10px 10px 0">
+      <h3>Por que 35% no cenário realista</h3>
+      <p>Os hotéis de Bonito, que têm voo, agência e avaliações, ficaram em 53% em 2025, com 77% em janeiro e 33% em junho. Em junho de 2026, a ocupação caiu para 28%.</p>
+      <p>Para um chalé novo a 77 km de Bonito, a premissa é: 55% dos fins de semana normais, 75% dos fins de semana de férias, 85% dos feriados e só 15% dos dias de semana fora da temporada. Na média do ano, isso dá cerca de 35%.</p>
+      <p>Os números de ocupação são hipóteses. Troque-os pelos reais nas Premissas assim que tiver 2 ou 3 meses de reservas registradas.</p>
+    </div>
+    <details class="card">
+      <summary>Premissas (editáveis)</summary>
+      <p class="note">Ocupação esperada de cada tipo de noite, em %.</p>
+      <div class="scroll"><table class="oc" id="ocTable"><thead><tr><th>Tipo de noite</th><th class="r">Noites em 2027</th><th class="r">Conservador</th><th class="r">Realista</th><th class="r">Otimista</th></tr></thead><tbody></tbody></table></div>
+      <div class="prem" style="margin-top:16px" id="premIn"></div>
+      <p class="note" style="margin-top:12px">Custos e imposto são estimativas para ajustar com os valores reais. O imposto depende de como o aluguel é declarado (carnê-leão como pessoa física ou CNPJ): confirme com o contador.</p>
+      <p><button class="btn line edit" id="resetO" type="button">Voltar para as premissas sugeridas</button></p>
+    </details>
+  </div>
+</section>
+
+<!-- ===================== MARKETING ===================== -->
+<style>
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl li b.w{color:var(--bronze);font-weight:600}
+.tl li h4{margin:0 0 2px;font:600 16px var(--body);color:var(--head)}
+.tl li p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:4px}}
+.bud .fr{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.bud .fr b{text-align:right;font-variant-numeric:tabular-nums}
+.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.kp div{background:var(--paper2);border-radius:8px;padding:14px}
+.kp b{display:block;font-size:26px;font-weight:500;color:var(--head);font-variant-numeric:tabular-nums}
+.kp span{font-size:13px;color:var(--muted)}
+</style>
+<section class="view wrap" id="v-marketing" data-v="marketing" hidden>
+  <div class="vh">
+    <div><h2>Lançamento e marketing</h2></div>
+    <p>Com R$ 100 por mês, a mídia paga é um reforço, não o motor. O que traz reserva no 1º ano é: anúncio bem feito no Airbnb, Instagram com conteúdo do rio e dos bichos, lista de espera e indicação de quem já ficou.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Cronograma</h3>
+      <ul class="tl">
+        <li><b class="w">Até 18/12</b><div><h4>Lista de espera e WhatsApp Business</h4><p>Contatar os 8 interessados com a tarifa de inauguração. Catálogo, respostas rápidas, regras e política de cancelamento prontos no WhatsApp Business.</p></div></li>
+        <li><b class="w">Até 18/12</b><div><h4>Airbnb no ar</h4><p>Anúncio completo: 25 a 40 fotos (rio, cachoeira, deck, noite), regras, comodidades, calendário e preços desta tabela. As câmeras externas precisam aparecer no anúncio.</p></div></li>
+        <li><b class="w">Dezembro</b><div><h4>Perfil da empresa no Google</h4><p>Gratuito. Aparece no Maps para quem procura “chalé Bodoquena”. Fotos, horário de check-in, link do site e WhatsApp.</p></div></li>
+        <li><b class="w">Primeiras estadias</b><div><h4>Reputação</h4><p>Meta: 15 avaliações nos primeiros 6 meses. Um mimo de boas-vindas para todos (doce regional, tereré), sem condicionar a nada. Depois, pedir avaliação honesta.</p></div></li>
+        <li><b class="w">Janeiro–fevereiro</b><div><h4>Fotos e vídeo profissionais</h4><p>Com o chalé já em uso, fazer 40 a 60 fotos e 3 vídeos curtos. É o investimento que mais converte no Airbnb e no Instagram.</p></div></li>
+        <li><b class="w">Toda semana</b><div><h4>Revisão de preço e conteúdo</h4><p>Segunda: revisar os próximos 90 dias, cotar concorrentes e postar 2 a 3 conteúdos (araras, tucanos, horta, rio, pôr do sol).</p></div></li>
+        <li><b class="w">Contínuo</b><div><h4>Parcerias locais</h4><p>Guias, atrativos (Boca da Onça, Rio Salobra, Refúgio Canaã), restaurantes e cesta de café regional opcional. Cada parceiro indica o chalé e vice-versa.</p></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Os R$ 100 por mês</h3>
+        <div class="bud">
+          <div class="fr"><span><b>Impulsionar posts no Instagram</b> nas 3 semanas antes de cada feriado ou férias, para Campo Grande, Dourados e região (quem viaja de carro)</span><b>R$ 70</b></div>
+          <div class="fr"><span><b>Público de fora</b> interessado em Bonito e ecoturismo (São Paulo, Paraná), com vídeo do rio</span><b>R$ 30</b></div>
+        </div>
+        <p class="note" style="margin-top:10px">Meses sem feriado: guardar a verba e usar em dobro no mês seguinte. Medir pelo número de conversas no WhatsApp que viraram reserva, não por curtidas. A mídia já está nos custos fixos da projeção.</p>
+      </div>
+      <div class="card mt">
+        <h3>Metas do 1º semestre</h3>
+        <div class="kp">
+          <div><b>4 de 8</b><span>da lista de espera viram reserva</span></div>
+          <div><b>15</b><span>avaliações até junho de 2027</span></div>
+          <div><b>4,8+</b><span>nota média no Airbnb</span></div>
+          <div><b>30%</b><span>das reservas pelo site ou WhatsApp</span></div>
+        </div>
+      </div>
+      <div class="card an mt" style="border-radius:0 10px 10px 0">
+        <h3>Quem é o hóspede</h3>
+        <p>Em 2025, 56% dos turistas de Bonito vieram do Sudeste e 26% do Sul; São Paulo sozinho foi 35%. O Centro-Oeste foi 11%. Para o Vale, os dois públicos importam: quem já vem a Bonito e quer um refúgio na volta, e o morador de MS que viaja de carro no feriado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPERAÇÃO ===================== -->
+<style>
+.ck{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ck h4{margin:0;font:600 16px var(--body);color:var(--head)}
+.ck p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.ck .cat{font-size:12px;color:var(--bronze);font-weight:600}
+.ck select{min-height:40px;padding:6px 8px}
+.ck.done h4{text-decoration:line-through;color:var(--muted)}
+@media(max-width:600px){.ck{grid-template-columns:1fr}}
+.prog{height:10px;background:var(--paper2);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;background:var(--bar)}
+</style>
+<section class="view wrap" id="v-operacao" data-v="operacao" hidden>
+  <div class="vh">
+    <div><h2>Operação e segurança</h2></div>
+    <p>Checklist antes e depois da abertura. Os itens críticos podem gerar acidente, multa ou avaliação ruim. Mude o status de cada item conforme for resolvendo: fica salvo para quem abrir o painel.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Andamento</h3>
+      <p id="ckTxt" class="note"></p>
+      <div class="prog"><i id="ckBar" style="width:0"></i></div>
+      <div id="ckList"></div>
+    </div>
+    <div>
+      <div class="card an" style="border-radius:0 10px 10px 0">
+        <h3>O que eu priorizaria</h3>
+        <p><b>1. Rio e cachoeira.</b> É o maior atrativo e o maior risco. Placas, boia e colete disponíveis, regra clara para crianças e aviso de não entrar com chuva forte (o rio sobe rápido). Escreva isso nas regras do anúncio.</p>
+        <p><b>2. Acesso depois das chuvas.</b> As chuvas de novembro estragaram estradas rurais em Bodoquena. Confira o caminho até o chalé e mande ao hóspede uma orientação de chegada com foto da entrada.</p>
+        <p><b>3. Elétrica, gás e incêndio.</b> DR e DPS no quadro, extintor e detector de fumaça. Barato, rápido e evita o pior.</p>
+        <p><b>4. Legal.</b> O enquadramento (pessoa física ou CNPJ), o alvará e o Cadastur definem imposto e obrigações. Vale uma conversa com o contador antes de a receita crescer.</p>
+        <p><b>5. Limpeza padronizada.</b> Um checklist com fotos entre hóspedes e 2 a 3 jogos de enxoval por cama. Limpeza é o item mais citado nas avaliações.</p>
+      </div>
+      <div class="card mt">
+        <h3>Regras sugeridas para o anúncio</h3>
+        <p class="note">Check-in a partir das 14h, check-out até 12h · até 6 hóspedes · visitantes só com aviso · silêncio após 22h · proibido fumar dentro do chalé · fogo só na área indicada · pets: consultar antes · crianças no rio sempre acompanhadas de adulto · não entrar no rio com chuva forte · sinal de 50% para confirmar, restante na chegada · cancelamento com até 15 dias devolve o sinal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESERVAS ===================== -->
+<style>
+.pace{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:10px}
+.pace div{text-align:center;font-size:12px;color:var(--muted)}
+.pace .tk{height:90px;background:var(--paper2);border-radius:4px;position:relative;overflow:hidden;margin-bottom:4px}
+.pace .tk i{position:absolute;left:0;right:0;bottom:0;background:var(--bar)}
+.wl select{min-height:38px;padding:4px 8px;font-size:14px}
+</style>
+<section class="view wrap" id="v-reservas" data-v="reservas" hidden>
+  <div class="vh">
+    <div><h2>Reservas, lista de espera e monitor de preços</h2></div>
+    <p>Registre cada reserva fechada, de qualquer canal. O painel calcula noites, valor líquido e quanto da meta realista de cada mês já foi vendido. A lista de espera acompanha os 8 interessados; o monitor guarda as cotações semanais dos concorrentes.</p>
+  </div>
+  <div class="card">
+    <h3>Nova reserva</h3>
+    <form class="form edit" id="fRes">
+      <div><label for="rIn">Entrada</label><input id="rIn" type="date" required></div>
+      <div><label for="rOut">Saída</label><input id="rOut" type="date" required></div>
+      <div><label for="rG">Hóspedes</label><input id="rG" type="number" min="1" max="6" value="2" inputmode="numeric"></div>
+      <div><label for="rCh">Canal</label><select id="rCh"><option>Site / WhatsApp</option><option>Airbnb</option><option>Booking</option><option>Outro</option></select></div>
+      <div><label for="rV">Valor total pago (R$)</label><input id="rV" type="number" min="0" step="1" inputmode="numeric" required></div>
+      <div><label for="rCity">Cidade / UF do hóspede</label><input id="rCity" type="text" maxlength="60" placeholder="Ex.: Campo Grande/MS"></div>
+      <div><label for="rSrc">Como conheceu o Vale</label><select id="rSrc"><option>Airbnb</option><option>Instagram</option><option>Indicação</option><option>Lista de espera</option><option>Google</option><option>Outro</option></select></div>
+      <div class="w2"><label for="rObs">Observação</label><input id="rObs" type="text" maxlength="120" placeholder="Ex.: aniversário de casamento"></div>
+      <div><button class="btn" type="submit">Adicionar</button></div>
+    </form>
+    <p class="note" id="resMsg" aria-live="polite"></p>
+  </div>
+  <div class="grid2 mt">
+    <div class="card">
+      <h3>Vendido × meta realista</h3>
+      <p class="note" id="paceTxt"></p>
+      <div class="pace" id="pace"></div>
+    </div>
+    <div class="card">
+      <h3>Reservas registradas</h3>
+      <div class="scroll"><table class="stack" id="resTable"><thead><tr><th>Entrada</th><th>Noites</th><th>Hósp.</th><th>Canal</th><th class="r">Pago</th><th class="r">Líquido</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <h3>Lista de espera</h3>
+    <form class="form edit" id="fWl">
+      <div class="w2"><label for="wN">Nome</label><input id="wN" required maxlength="60"></div>
+      <div><label for="wD">Data desejada</label><input id="wD" type="date"></div>
+      <div><label for="wNt">Noites</label><input id="wNt" type="number" min="1" value="2" inputmode="numeric"></div>
+      <div class="w2"><label for="wObs">Observação</label><input id="wObs" maxlength="120" placeholder="Ex.: quer Réveillon, 4 pessoas"></div>
+      <div><button class="btn" type="submit">Adicionar</button></div>
+    </form>
+    <p class="note" id="wlTxt" style="margin-top:12px"></p>
+    <div class="scroll"><table class="stack wl" id="wlTable"><thead><tr><th>Nome</th><th>Data desejada</th><th>Noites</th><th>Status</th><th>Observação</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card mt">
+    <h3>Monitor de preços dos concorrentes</h3>
+    <form class="form edit" id="fMon">
+      <div class="w2"><label for="mC">Concorrente</label><input id="mC" list="compList" required maxlength="80"><datalist id="compList"></datalist></div>
+      <div><label for="mD">Data da hospedagem</label><input id="mD" type="date" required></div>
+      <div><label for="mN">Noites</label><input id="mN" type="number" min="1" value="1" inputmode="numeric"></div>
+      <div><label for="mP">Preço total (R$)</label><input id="mP" type="number" min="0" step="1" inputmode="numeric" required></div>
+      <div><label for="mCh">Canal</label><select id="mCh"><option>Airbnb</option><option>Booking</option><option>Site próprio</option><option>WhatsApp</option></select></div>
+      <div class="w2"><label for="mObs">O que inclui</label><input id="mObs" maxlength="120" placeholder="Ex.: café, 4 pessoas, mín. 2 noites"></div>
+      <div><button class="btn" type="submit">Anotar</button></div>
+    </form>
+    <div class="scroll" style="margin-top:14px"><table class="stack" id="monTable"><thead><tr><th>Cotado em</th><th>Concorrente</th><th>Hospedagem</th><th class="r">Diária equiv.</th><th>Canal</th><th>Inclui</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--forest);color:#c6d0c8;padding:32px 0;font-size:14px}
+footer p{margin:0 0 6px}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Fontes: sites do Refúgio Canaã, Recanto 3ELLL's e Holmy (13/12/2026); Decolar, Hoteis.com e Kayak; guias Melhores Destinos; Anuário Estatístico do Turismo de Bonito 2025 (OTEB); calendário de alta temporada 2027 do COMTUR de Bonito; política de taxas do Airbnb para o Brasil; prefeitura de Bodoquena e organizadores das provas.</p>
+    <p>Valores de planejamento, não garantia de receita.</p>
+  </div>
+</footer>
+<div id="tip" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
+const mil=n=>Math.abs(n)>=10000?'R$ '+(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':brl(n);
+const pct=n=>Math.round(n*100)+'%';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const fmt2=s=>parse(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'});
+const fmtY=s=>s?parse(s).toLocaleDateString('pt-BR'):'—';
+const fmtDM=s=>parse(s).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const TODAY=ymd(new Date());
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+/* ---------- Faixas e datas ---------- */
+const TIERS=[
+ {k:'semana',n:'Dia de semana',w:'Noites de domingo a quinta',min:1,c:'t-semana',oc:'semana'},
+ {k:'fds',n:'Fim de semana',w:'Noites de sexta e sábado',min:2,c:'t-fds',oc:'fds'},
+ {k:'alta_semana',n:'Alta temporada · semana',w:'Férias: noites de dom a qui',min:2,c:'t-alta_semana',oc:'alta_semana'},
+ {k:'alta_fds',n:'Alta temporada · fim de semana',w:'Férias: noites de sex e sáb',min:2,c:'t-alta_fds',oc:'alta_fds'},
+ {k:'feriado',n:'Feriado prolongado',w:'Semana Santa, Tiradentes, Corpus Christi, 7/9, 12/10, Finados, 15/11',min:3,c:'t-feriado',oc:'feriado'},
+ {k:'evento',n:'Evento forte na região',w:'Trail Run Serra da Bodoquena (10 e 11/9)',min:2,c:'t-feriado',oc:'fds'},
+ {k:'carnaval',n:'Carnaval',w:'Noites de 5 a 9/2/2027',min:4,c:'t-esp',oc:'especial',hi:1},
+ {k:'namorados',n:'Dia dos Namorados',w:'Noites de 11 e 12/6/2027',min:2,c:'t-esp',oc:'especial',hi:1},
+ {k:'natal',n:'Natal',w:'Noites de 24 e 25/12',min:2,c:'t-esp',oc:'especial',hi:1},
+ {k:'reveillon26',n:'Réveillon 2026',w:'Noites de 30/12 a 1/1 · sem festa na cidade',min:3,c:'t-esp',oc:'especial',hi:1},
+ {k:'reveillon',n:'Réveillon 2027',w:'Noites de 29 a 31/12/2027',min:3,c:'t-esp',oc:'especial',hi:1},
+ {k:'lancamento',n:'Inauguração',w:'Noites de 19 a 22/12/2026',min:2,c:'t-esp',oc:'especial',hi:1}
+];
+const TI=Object.fromEntries(TIERS.map(t=>[t.k,t]));
+const PER=[
+ ['2026-12-19','2026-12-22','lancamento','Inauguração',2],
+ ['2026-12-24','2026-12-25','natal','Natal 2026',2],
+ ['2026-12-30','2027-01-01','reveillon26','Réveillon 2026',3],
+ ['2027-02-05','2027-02-09','carnaval','Carnaval',4],
+ ['2027-03-25','2027-03-27','feriado','Semana Santa',3],
+ ['2027-04-21','2027-04-24','feriado','Tiradentes (quarta) e emenda',2],
+ ['2027-05-26','2027-05-29','feriado','Corpus Christi',3],
+ ['2027-06-11','2027-06-12','namorados','Dia dos Namorados',2],
+ ['2027-09-03','2027-09-06','feriado','Independência (terça)',3],
+ ['2027-09-10','2027-09-11','evento','Trail Run Serra da Bodoquena',2],
+ ['2027-10-08','2027-10-11','feriado','Divisão de MS + N. Sra. Aparecida',3],
+ ['2027-10-29','2027-11-01','feriado','Finados (terça)',3],
+ ['2027-11-12','2027-11-14','feriado','Proclamação da República (segunda)',2],
+ ['2027-12-24','2027-12-25','natal','Natal 2027',2],
+ ['2027-12-29','2027-12-31','reveillon','Réveillon 2027',3]
+];
+const ALTA=[['2026-12-18','2027-02-04','Férias de verão'],['2027-07-10','2027-07-31','Férias de julho'],['2027-10-12','2027-10-16','Semana de N. Sra. Aparecida'],['2027-12-18','2027-12-31','Férias de fim de ano']];
+function night(s){
+  for(const p of PER) if(s>=p[0]&&s<=p[1]) return {t:p[2],nome:p[3],min:p[4]};
+  const w=parse(s).getDay(), we=w===5||w===6;
+  for(const a of ALTA) if(s>=a[0]&&s<=a[1]) return {t:we?'alta_fds':'alta_semana',nome:'Alta temporada · '+a[2],min:2};
+  return {t:we?'fds':'semana',nome:we?'Fim de semana':'Dia de semana',min:we?2:1};
+}
+
+/* ---------- Eventos ---------- */
+// [início, fim, nome, local, grupo, impacto 3/2/1, o que fazer, situação]
+const EVENTS=[
+ ['2026-12-19','2026-12-19','Inauguração do Vale do Campina','Vale do Campina','Vale',3,'Diária de inauguração para a lista de espera','Confirmado'],
+ ['2026-12-24','2026-12-25','Natal','Bodoquena','Feriado',2,'Natal tranquilo na natureza; mínimo de 2 noites','Feriado nacional'],
+ ['2026-12-31','2026-12-31','Réveillon Luzes de Bodoquena','Bodoquena','Bodoquena',1,'Festa cancelada pela prefeitura após as chuvas: vender como virada tranquila','Cancelado em 2026'],
+ ['2027-01-01','2027-02-05','Alta temporada · férias de verão','Bonito e região','Feriado',3,'Tarifa de alta; mínimo de 2 noites','COMTUR 2027'],
+ ['2027-01-06','2027-01-06','Festa de Santos Reis','Bodoquena','Bodoquena',1,'Conteúdo para o Instagram','Calendário oficial do Estado; programação a confirmar'],
+ ['2027-01-20','2027-01-20','Festa de São Sebastião','Bodoquena','Bodoquena',1,'Conteúdo para o Instagram','Data a confirmar'],
+ ['2027-02-06','2027-02-10','Carnaval','Bonito e região','Feriado',3,'Tarifa de Carnaval; mínimo de 4 noites; vender como “fuga do Carnaval”','COMTUR 2027'],
+ ['2027-02-07','2027-02-07','Desafio JK Joias (corrida)','Bonito','Esporte',1,'Monitorar procura','Calendário preliminar'],
+ ['2027-02-20','2027-02-21','Pantanal Ultra','Piraputanga (Aquidauana)','Esporte',1,'Sem ação','Calendário preliminar'],
+ ['2027-03-26','2027-03-28','Semana Santa','Bonito e região','Feriado',3,'Tarifa de feriado; mínimo de 3 noites','COMTUR 2027'],
+ ['2027-04-18','2027-04-18','Corrida do Rotary Club Lago Azul','Bonito','Esporte',1,'Sem ação','Calendário preliminar'],
+ ['2027-04-21','2027-04-25','Tiradentes','Bonito e região','Feriado',3,'Tarifa de feriado de quarta a sábado','COMTUR 2027'],
+ ['2027-05-09','2027-05-09','Dia das Mães','Vale do Campina','Vale',2,'Campanha “presente de experiência” para o fim de semana','Data comercial'],
+ ['2027-05-13','2027-05-13','Aniversário de Bodoquena','Bodoquena','Bodoquena',2,'Feriado municipal (quinta); festividades costumam ter rodeio e shows','Feriado municipal; programação a confirmar'],
+ ['2027-05-15','2027-05-15','Pantanal Marathon','Aquidauana','Esporte',1,'Sem ação','Calendário preliminar'],
+ ['2027-05-27','2027-05-30','Corpus Christi','Bonito e região','Feriado',3,'Tarifa de feriado; mínimo de 3 noites','COMTUR 2027'],
+ ['2027-06-12','2027-06-12','Dia dos Namorados','Vale do Campina','Vale',3,'Pacote romântico (decoração, vinho, café da manhã opcional); sem desconto','Sábado'],
+ ['2027-06-27','2027-06-27','Festa da Padroeira (N. Sra. do Perpétuo Socorro)','Bodoquena','Bodoquena',1,'Conteúdo para o Instagram','Data a confirmar'],
+ ['2027-07-10','2027-08-01','Alta temporada · férias de julho','Bonito e região','Feriado',3,'Tarifa de alta; mínimo de 2 noites','COMTUR 2027'],
+ ['2027-08-08','2027-08-08','Dia dos Pais','Vale do Campina','Vale',1,'Campanha de fim de semana em família','Data comercial'],
+ ['2027-08-15','2027-08-15','Circuito Sesc Trail Bodoquena','Bodoquena','Esporte',2,'Divulgar para atletas; diária de fim de semana','Calendário preliminar'],
+ ['2027-08-25','2027-08-29','Festival de Inverno de Bonito','Bonito','Bonito',3,'Quando Bonito lota, a procura sobra para Bodoquena: anunciar no Instagram 30 dias antes','Em 2026 foi de 26 a 30/8; data de 2027 a confirmar','Fim de agosto'],
+ ['2027-09-04','2027-09-07','Independência','Bonito e região','Feriado',3,'Tarifa de feriado; mínimo de 3 noites','COMTUR 2027'],
+ ['2027-09-05','2027-09-05','Maratona de Bonito','Bonito','Esporte',1,'Monitorar procura','Calendário preliminar'],
+ ['2027-09-11','2027-09-11','Trail Run Serra da Bodoquena','Refúgio Canaã, Bodoquena','Esporte',3,'Tarifa de evento; divulgar em grupos de corrida de MS com 60 dias','Confirmado pelo organizador (12 a 42 km)'],
+ ['2027-09-26','2027-09-26','Gmais 7 km','Bonito','Esporte',1,'Sem ação','Calendário preliminar'],
+ ['2027-10-09','2027-10-17','N. Sra. Aparecida e Divisão de MS','Bonito e região','Feriado',3,'Feriado de 4 dias (8 a 11/10) e alta até 16/10','COMTUR 2027'],
+ ['2027-10-30','2027-10-30','Festival de Violeiros de Bodoquena','Bodoquena','Bodoquena',1,'Conteúdo para o Instagram','Data de 2027 a confirmar','Outubro'],
+ ['2027-10-31','2027-10-31','Liv Run','Bonito','Esporte',1,'Sem ação','Calendário preliminar'],
+ ['2027-11-06','2027-11-06','Circuito Sesc Trail Bonito','Bonito','Esporte',1,'Monitorar procura','Calendário preliminar'],
+ ['2027-11-13','2027-11-15','Proclamação da República','Bonito e região','Feriado',3,'Tarifa de feriado; mínimo de 2 noites','COMTUR 2027'],
+ ['2027-11-14','2027-11-14','Desafio Gruta do Mimoso','Bonito','Esporte',1,'Sem ação','Calendário preliminar'],
+ ['2027-11-20','2027-11-20','Consciência Negra','Brasil','Feriado',2,'Cai num sábado: fim de semana normal com procura maior','Feriado nacional'],
+ ['2027-11-20','2027-11-21','Festival da Guavira','Bonito','Bonito',1,'Conteúdo regional','Data a confirmar','Novembro'],
+ ['2027-11-27','2027-11-27','Natal em Bodoquena (luzes e Casinha do Papai Noel)','Bodoquena','Bodoquena',1,'Conteúdo para o Instagram','Data a confirmar','Fim de novembro'],
+ ['2027-12-04','2027-12-04','Bonito 21K','Bonito','Esporte',1,'Monitorar procura','Calendário preliminar'],
+ ['2027-12-18','2027-12-31','Alta temporada · férias de fim de ano','Bonito e região','Feriado',3,'Tarifa de alta; Natal e Réveillon com mínimo de noites','COMTUR 2027'],
+ ['2027-12-31','2027-12-31','Réveillon','Bonito e Bodoquena','Feriado',3,'Tarifa de Réveillon; mínimo de 3 noites','Programação a confirmar']
+];
+const EVT={};for(const e of EVENTS){if((e[4]==='Feriado'&&e[0]!==e[1])||e[8])continue;EVT[e[0]]=(EVT[e[0]]?EVT[e[0]]+' · ':'')+e[2]}
+const EG=['Todos','Bodoquena','Bonito','Esporte','Feriado','Vale'];
+const EGL={Todos:'Todos',Bodoquena:'Bodoquena',Bonito:'Bonito',Esporte:'Provas esportivas',Feriado:'Feriados e alta temporada',Vale:'Datas do Vale'};
+let evSel='Todos';
+function renderEvents(){
+  $('evChips').innerHTML=EG.map(g=>`<button type="button" data-g="${g}" aria-pressed="${g===evSel}">${EGL[g]}</button>`).join('');
+  const rows=EVENTS.filter(e=>evSel==='Todos'||e[4]===evSel);
+  const by={};for(const e of rows){const k=e[0].slice(0,7);(by[k]=by[k]||[]).push(e)}
+  const IMP=['','<span class="pill">Médio</span>','<span class="pill md">Alto</span>','<span class="pill hi">Muito alto</span>'];
+  $('evList').innerHTML=Object.keys(by).sort().map(k=>{const[y,m]=k.split('-');return `<div class="evm"><h4>${MESL[+m-1]} ${y}</h4>`+by[k].map(e=>`<div class="ev"><div class="dt">${e[8]?esc(e[8]):fmtDM(e[0])+(e[1]!==e[0]?' a '+fmtDM(e[1]):'')}</div><div class="nm"><b>${esc(e[2])}</b> · ${esc(e[3])}<small>${esc(e[6])}</small></div><div class="st">${IMP[e[5]]}<br>${esc(e[7])}</div></div>`).join('')+'</div>'}).join('');
+}
+$('evChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;evSel=b.dataset.g;renderEvents()});
+
+/* ---------- Configuração padrão ---------- */
+const DEF={
+ precos:{semana:460,fds:590,alta_semana:540,alta_fds:660,feriado:720,evento:650,carnaval:780,namorados:690,natal:800,reveillon26:950,reveillon:1100,lancamento:490},
+ extra:60,limpeza:150,
+ ocup:{C:{semana:8,fds:35,alta_semana:20,alta_fds:50,feriado:55,especial:60},
+       R:{semana:15,fds:55,alta_semana:35,alta_fds:75,feriado:85,especial:85},
+       O:{semana:22,fds:70,alta_semana:50,alta_fds:90,feriado:95,especial:95}},
+ p:{mediaExtra:0.8,estadia:2.3,mixAirbnb:60,markup:19,taxaAirbnb:16,taxaCartao:2,custoNoite:35,custoLimpeza:120,fixoMes:600,midia:100,imposto:0}
+};
+const OCK=[['semana','Dia de semana'],['fds','Fim de semana (e eventos)'],['alta_semana','Alta temporada · semana'],['alta_fds','Alta temporada · fim de semana'],['feriado','Feriado prolongado'],['especial','Datas especiais (Carnaval, Natal, Réveillon, Namorados)']];
+const PRM=[['midia','Investimento em mídia por mês (R$)',10],['fixoMes','Outros custos fixos por mês: internet, manutenção, energia base (R$)',50],['custoNoite','Custo por noite ocupada: energia, água, gás, amenities (R$)',5],['custoLimpeza','Custo da limpeza e lavanderia por estadia (R$)',10],['mediaExtra','Hóspedes extras por estadia (média)',.1],['estadia','Estadia média (noites)',.1],['mixAirbnb','Reservas vindas do Airbnb (%)',5],['taxaCartao','Taxa média de cartão na venda direta (%)',.5],['imposto','Imposto sobre o recebido (%)',.5]];
+const CKDEF=[
+ ['legal','Legal','Enquadramento (pessoa física ou CNPJ), CNAE e alvará','Define imposto e obrigações. Conversar com o contador e a prefeitura.','critica','pendente'],
+ ['cadastur','Turismo','Cadastur e ficha de hóspede (FNRH), se aplicável','Confirmar se o enquadramento exige.','alta','pendente'],
+ ['incendio','Incêndio','Extintor, sinalização e iluminação de emergência','Dimensionar com profissional; regularização com o Corpo de Bombeiros conforme o uso.','critica','pendente'],
+ ['detector','Detecção','Detector de fumaça (e de monóxido, se houver gás em ambiente fechado)','Barato e exigido como boa prática no Airbnb.','alta','pendente'],
+ ['agua','Água','Potabilidade da água','Se for poço ou nascente: análise em laboratório e plano B.','critica','concluido'],
+ ['rio','Rio','Segurança no acesso ao rio e à cachoeira','Placas, boia e colete, regra para crianças, aviso de cheia com chuva.','critica','pendente'],
+ ['estrada','Acesso','Estrada até o chalé depois das chuvas de novembro','Conferir trechos, pontes e porteira; orientação de chegada com foto.','critica','pendente'],
+ ['eletrica','Elétrica','DR, DPS, aterramento e quadro identificado','Revisão por eletricista.','critica','pendente'],
+ ['estrutura','Estrutura','Guarda-corpo, escadas, corrimão e piso antiderrapante','Atenção ao deck e aos desníveis.','critica','pendente'],
+ ['cameras','Câmeras','Só câmeras externas, no acesso e no estacionamento','Nunca internas; informar no anúncio.','alta','pendente'],
+ ['seguro','Seguro','Seguro patrimonial e de responsabilidade civil','Cotação específica para hospedagem.','alta','pendente'],
+ ['internet','Internet','Sinal forte em todos os ambientes e plano B','Testar velocidade no quarto e no deck.','alta','pendente'],
+ ['saude','Saúde','Kit de primeiros socorros e contatos de emergência','Deixar visível, com o endereço do chalé para o SAMU.','alta','pendente'],
+ ['limpeza','Limpeza','Checklist de limpeza entre hóspedes, com fotos','Inventário e inspeção a cada saída.','critica','pendente'],
+ ['enxoval','Enxoval','2 a 3 jogos por cama e protetor de colchão','Evita gargalo de lavanderia.','alta','pendente'],
+ ['conforto','Conforto','Colchão, blackout, ar-condicionado, chuveiro e tomadas USB','É o que aparece nas avaliações.','alta','pendente'],
+ ['cozinha','Cozinha','Utensílios, café, água, taças e itens básicos','Inventário padronizado.','alta','pendente'],
+ ['regras','Regras','Capacidade, pets, visitantes, barulho, fogo e rio','Publicar no anúncio e confirmar no check-in.','critica','pendente'],
+ ['ambiental','Ambiental','Esgoto, resíduos e proteção da margem do rio','Nada lançado no rio.','critica','andamento'],
+ ['contrato','Venda direta','Contrato simples, sinal de 50% e caução','Substitui a proteção que o Airbnb dá.','alta','pendente'],
+ ['ical','Calendário','Sincronizar o calendário do Airbnb com as reservas diretas','Evita vender a mesma noite duas vezes.','alta','pendente']
+];
+let CFG=clone(DEF), RES=[], MON=[], WL=[], CK={}, SC='R', db=null, canWrite=true;
+function merge(base,o){const r=clone(base);if(!o||typeof o!=='object')return r;for(const k in r){if(o[k]==null)continue;if(typeof r[k]==='object')r[k]=merge(r[k],o[k]);else{const v=Number(o[k]);if(isFinite(v))r[k]=v}}return r}
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++)a=a[ks[i]];a[ks.at(-1)]=v};
+const abPrice=v=>Math.ceil(v*(1+CFG.p.markup/100)/5)*5;
+
+/* ---------- Abas ---------- */
+const VIEWS=['resumo','precos','calendario','eventos','concorrencia','canais','projecao','marketing','operacao','reservas'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'resumo';
+  document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.dataset.v!==v);
+  document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+  const cur=document.querySelector('#tabs a[aria-current=page]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+window.addEventListener('hashchange',()=>{route();const t=document.querySelector('.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})});
+
+/* ---------- Preços ---------- */
+function buildTiers(){
+  $('tierCards').innerHTML=TIERS.map(t=>`<div class="tier ${t.hi?'hi':''}">
+    <h4><span>${t.n}</span><span class="sw ${t.c}"></span></h4>
+    <p class="when">${t.w}</p>
+    <div class="in"><span class="note">Direto R$</span><input class="edit" type="number" inputmode="numeric" min="0" step="5" data-k="precos.${t.k}" aria-label="Preço direto: ${t.n}"></div>
+    <div class="row"><span>Airbnb</span><span data-ab="${t.k}"></span></div>
+    <div class="row"><span>Você recebe no Airbnb</span><span data-net="${t.k}"></span></div>
+    <div class="row"><span>Família de 4 (direto)</span><span data-f4="${t.k}"></span></div>
+    <div class="row"><span>Mínimo de noites</span><span>${t.min}</span></div>
+  </div>`).join('');
+}
+function fillInputs(){document.querySelectorAll('[data-k]').forEach(i=>{if(i!==document.activeElement)i.value=getP(CFG,i.dataset.k)})}
+function renderPrecos(){
+  const f=CFG.p.taxaAirbnb/100;
+  TIERS.forEach(t=>{const v=CFG.precos[t.k],a=abPrice(v);
+    document.querySelector(`[data-ab="${t.k}"]`).textContent=brl(a);
+    document.querySelector(`[data-net="${t.k}"]`).textContent=brl(a*(1-f));
+    document.querySelector(`[data-f4="${t.k}"]`).textContent=brl(v+2*CFG.extra);
+  });
+}
+
+/* ---------- Calendário ---------- */
+function bookedSet(){const s=new Set();for(const r of RES){if(!r.entrada||!r.saida||r.saida<=r.entrada)continue;for(let d=r.entrada;d<r.saida;d=add(d,1))s.add(d)}return s}
+function renderCal(){
+  const bk=bookedSet();let h='';
+  for(let i=0;i<13;i++){const y=i===0?2026:2027,m=i===0?11:i-1;
+    const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+    let g=['D','S','T','Q','Q','S','S'].map(x=>`<div class="dw">${x}</div>`).join('');
+    for(let k=0;k<first.getDay();k++)g+='<div></div>';
+    for(let d=1;d<=days;d++){const s=`${y}-${pad(m+1)}-${pad(d)}`;
+      if(s<'2026-12-19'){g+=`<div class="d past">${d}</div>`;continue}
+      const n=night(s),t=TI[n.t],p=CFG.precos[n.t];
+      g+=`<div class="d ${t.c}${bk.has(s)?' bk':''}${EVT[s]?' ev':''}" tabindex="0" data-d="${s}">${d}<small>${p}</small></div>`;
+    }
+    h+=`<div class="mo"><h4>${MESL[m]} <span>${y}</span></h4><div class="g7">${g}</div></div>`;
+  }
+  $('months').innerHTML=h;
+  $('legend').innerHTML=[['t-semana','Dia de semana'],['t-fds','Fim de semana'],['t-alta_semana','Alta · semana'],['t-alta_fds','Alta · fim de semana'],['t-feriado','Feriado ou evento'],['t-esp','Data especial']].map(x=>`<span><i class="${x[0]}"></i>${x[1]}</span>`).join('')+'<span><i style="outline:2px dashed var(--bad);outline-offset:-2px"></i>Reservado</span>';
+  $('specTable').tBodies[0].innerHTML=PER.map(p=>`<tr><td>${p[3]}</td><td>${fmt2(p[0])}${p[1]!==p[0]?' a '+fmt2(p[1]):''}</td><td>${TI[p[2]].n}</td><td class="r">${brl(CFG.precos[p[2]])}</td><td class="r">${brl(abPrice(CFG.precos[p[2]]))}</td><td class="r">${p[4]}</td></tr>`).join('');
+  $('rv26').textContent=brl(CFG.precos.reveillon26);
+}
+const tip=$('tip');
+function showTip(el){const s=el.dataset.d;if(!s)return;const n=night(s);const bk=bookedSet().has(s);
+  tip.innerHTML=`<b>${esc(parse(s).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</b><br>${esc(n.nome)} · ${brl(CFG.precos[n.t])} direto · ${brl(abPrice(CFG.precos[n.t]))} Airbnb<br>Mínimo de ${n.min} ${n.min>1?'noites':'noite'}${EVT[s]?'<br>'+esc(EVT[s]):''}${bk?'<br><b>Já reservado</b>':''}`;
+  tip.hidden=false;const r=el.getBoundingClientRect();
+  const x=Math.min(window.innerWidth-tip.offsetWidth-8,Math.max(8,r.left+r.width/2-tip.offsetWidth/2));
+  let yy=r.top-tip.offsetHeight-8;if(yy<8)yy=r.bottom+8;tip.style.left=x+'px';tip.style.top=yy+'px';}
+$('months').addEventListener('mouseover',e=>{const d=e.target.closest('.d');if(d)showTip(d)});
+$('months').addEventListener('focusin',e=>{const d=e.target.closest('.d');if(d)showTip(d)});
+$('months').addEventListener('click',e=>{const d=e.target.closest('.d');if(d)showTip(d)});
+$('months').addEventListener('mouseleave',()=>tip.hidden=true);
+$('months').addEventListener('focusout',()=>tip.hidden=true);
+window.addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+
+/* ---------- Concorrência (cotações de dez/2026) ---------- */
+const COMP=[
+ ['Bodoquena','Refúgio Canaã · Suíte Plus (4 pessoas)',900,'Site · 13/12/2026 · café + balneário',1],
+ ['Bodoquena',"Recanto 3ELLL's · Casa para 6 (sex a dom)",850,'Site · 13/12/2026 · + limpeza R$ 150',1],
+ ['Bodoquena',"Recanto 3ELLL's · Apto para 4",750,'Site · 13/12/2026 · café + balneário',1],
+ ['Bodoquena','Refúgio Canaã · Chalé Mirante casal',500,'Site · 13/12/2026 · café + balneário',1],
+ ['Bodoquena',"Recanto 3ELLL's · Suíte com varanda (casal)",465,'Site · 13/12/2026 · sex a dom · café',1],
+ ['Bodoquena',"Recanto 3ELLL's · Apto casal",450,'Site · 13/12/2026 · café + balneário',1],
+ ['Bodoquena','Hotel Águas de Bodoquena',402,'Decolar · ref. 31/10/2026 · casal',0],
+ ['Bodoquena','Hotel La Sierra',368,'Decolar · ref. 31/10/2026 · casal',0],
+ ['Camisão','Cabana Komodo',800,'Holmy · 13/12/2026 · a partir de',1],
+ ['Camisão','Domo Okavango',754,'Holmy · 13/12/2026 · a partir de',1],
+ ['Bonito','Hotel Cabanas',752,'Melhores Destinos · a partir de · café',1],
+ ['Bonito','Cabana da Árvore',719,'Holmy · 13/12/2026 · a partir de',1],
+ ['Bonito','Pousada Boyrá (zona rural)',711,'Melhores Destinos · a partir de',1],
+ ['Bonito','Média hotéis 4 estrelas (2025)',601,'Anuário OTEB · apto duplo',0],
+ ['Bonito','Zagaia Eco Resort',529,'Kayak · ago, baixa temporada · café',0],
+ ["Bonito","Pousada Olho d'Água",511,'Hoteis.com · 10 a 11/8 · café',1],
+ ['Bonito','Pousada Surucuá',508,'Melhores Destinos · a partir de · café',0],
+ ['Bonito','Pousada Girassol',484,'Travel.com.br · a partir de · café',0],
+ ['Bonito','Bonito Ecotel',410,'Melhores Destinos · a partir de · café',0],
+ ['Bonito','Média hotéis 3 estrelas (2025)',351,'Anuário OTEB · apto duplo',0],
+ ['Miranda','Média de hotéis em Miranda',370,'Momondo · média por noite',0],
+ ['Miranda','Águas do Pantanal Inn',363,'Momondo · média por noite',0]
+];
+const GRPS=[['Bodoquena','Bodoquena · concorrência direta'],['Camisão','Camisão · chalés premium (130 km de Campo Grande)'],['Bonito','Bonito · 77 km do Vale'],['Miranda','Miranda · referência regional']];
+let gSel=new Set(['Bodoquena','Camisão','Bonito']);
+function renderComp(){
+  $('grpChips').innerHTML=GRPS.map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${gSel.has(g[0])}">${g[0]}</button>`).join('');
+  const MAX=1100,P=v=>Math.min(100,v/MAX*100);
+  const sem=CFG.precos.semana,fds=CFG.precos.fds;
+  let h=`<div class="axis"><div></div><div class="trk" style="height:0"><span class="reflbl" style="left:${P(sem)}%;top:-20px">Vale semana ${brl(sem)}</span><span class="reflbl" style="left:${P(fds)}%;top:-38px">Vale fim de semana ${brl(fds)}</span></div></div>`;
+  for(const g of GRPS){if(!gSel.has(g[0]))continue;const rows=COMP.filter(c=>c[0]===g[0]).sort((a,b)=>b[2]-a[2]);
+    const vals=rows.map(r=>r[2]).sort((a,b)=>a-b),med=vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2;
+    h+=`<div class="grp">${g[1]}<span>mediana ${brl(med)}</span></div>`;
+    h+=rows.map(r=>`<div class="br"><div class="nm">${esc(r[1])}<small>${esc(r[3])}</small></div><div class="trk"><div class="bar ${r[4]?'hi':''}" style="width:${P(r[2])}%"><b>${brl(r[2])}</b></div><span class="ref" style="left:${P(sem)}%"></span><span class="ref" style="left:${P(fds)}%"></span></div></div>`).join('');
+  }
+  $('compChart').innerHTML=h;
+  $('fam4').textContent=brl(fds+2*CFG.extra);
+  $('compList').innerHTML=COMP.filter(c=>!c[1].startsWith('Média')).map(c=>`<option value="${esc(c[1])}">`).join('');
+}
+$('grpChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;if(gSel.has(g)){if(gSel.size>1)gSel.delete(g)}else gSel.add(g);renderComp()});
+
+/* ---------- Canais ---------- */
+$('cTier').innerHTML=TIERS.map(t=>`<option value="${t.k}" ${t.k==='fds'?'selected':''}>${t.n}</option>`).join('');
+function renderCalc(){
+  const t=$('cTier').value,n=Math.max(1,+$('cN').value||1),g=+$('cG').value;
+  const nightly=CFG.precos[t]+Math.max(0,g-2)*CFG.extra, dir=nightly*n+CFG.limpeza;
+  const k=1+CFG.p.markup/100,f=CFG.p.taxaAirbnb/100,c=CFG.p.taxaCartao/100;
+  const abN=Math.ceil(nightly*k/5)*5,abL=Math.ceil(CFG.limpeza*k/5)*5,ab=abN*n+abL;
+  const netD=dir*(1-c),netA=ab*(1-f);
+  $('calcOut').innerHTML=`<div class="ch site"><h4>Site / WhatsApp</h4>
+   <div class="l"><span>${n} × ${brl(nightly)}</span><span>${brl(nightly*n)}</span></div>
+   <div class="l"><span>Limpeza</span><span>${brl(CFG.limpeza)}</span></div>
+   <div class="l"><span>Hóspede paga</span><span>${brl(dir)}</span></div>
+   <div class="l"><span>Cartão (média ${CFG.p.taxaCartao}%)</span><span>−${brl(dir*c)}</span></div>
+   <div class="l t"><span>Você recebe</span><span>${brl(netD)}</span></div></div>
+   <div class="ch"><h4>Airbnb (preço +${CFG.p.markup}%)</h4>
+   <div class="l"><span>${n} × ${brl(abN)}</span><span>${brl(abN*n)}</span></div>
+   <div class="l"><span>Limpeza</span><span>${brl(abL)}</span></div>
+   <div class="l"><span>Hóspede paga</span><span>${brl(ab)}</span></div>
+   <div class="l"><span>Taxa Airbnb ${CFG.p.taxaAirbnb}%</span><span>−${brl(ab*f)}</span></div>
+   <div class="l t"><span>Você recebe</span><span>${brl(netA)}</span></div></div>`;
+  const d=netA-netD;
+  $('calcDiff').innerHTML=`Pelo site, o hóspede economiza <b>${brl(ab-dir)}</b> (${Math.round((ab-dir)/ab*100)}%). O chalé recebe ${Math.abs(d)<15?'praticamente o mesmo nos dois canais':d>0?`<b>${brl(d)} a mais</b> pelo Airbnb`:`<b>${brl(-d)} a mais</b> pelo site`}.`;
+}
+['cTier','cN','cG'].forEach(id=>$(id).addEventListener('input',renderCalc));
+
+/* ---------- Projeção ---------- */
+const NIGHTS27=[];for(let d='2027-01-01';d<='2027-12-31';d=add(d,1))NIGHTS27.push([d,night(d).t]);
+function project(sc){
+  const o=CFG.ocup[sc],P=CFG.p,a=P.mixAirbnb/100,k=1+P.markup/100,f=P.taxaAirbnb/100,c=P.taxaCartao/100;
+  const ms=Array.from({length:12},()=>({n:0,d:0,dias:0}));
+  for(const[s,t]of NIGHTS27){const m=+s.slice(5,7)-1,oc=(o[TI[t].oc]||0)/100;ms[m].n+=oc;ms[m].d+=oc*CFG.precos[t];ms[m].dias++}
+  return ms.map(x=>{const extra=x.n*P.mediaExtra*CFG.extra,stays=x.n/Math.max(1,P.estadia),limp=stays*CFG.limpeza;
+    const base=x.d+extra+limp;                        // em preço do site
+    const bruto=base*(a*k+(1-a));                     // o que os hóspedes pagam
+    const airbnb=base*a*k*f, cartao=base*(1-a)*c, recebido=bruto-airbnb-cartao;
+    const imp=recebido*P.imposto/100, limpC=stays*P.custoLimpeza, cons=x.n*P.custoNoite;
+    const custos=limpC+cons+P.fixoMes+P.midia+imp;
+    return {n:x.n,dias:x.dias,adr:x.n?x.d/x.n:0,bruto,airbnb,cartao,taxas:airbnb+cartao,limpC,cons,fixo:P.fixoMes,midia:P.midia,imp,custos,sobra:recebido-custos}});
+}
+const sum=(arr,k)=>arr.reduce((s,x)=>s+x[k],0);
+function stats(M){const N=sum(M,'n'),A=M.reduce((s,x)=>s+x.adr*x.n,0)/(N||1);
+  const P=CFG.p,a=P.mixAirbnb/100,k=1+P.markup/100,f=P.taxaAirbnb/100,c=P.taxaCartao/100;
+  const netNight=(A+P.mediaExtra*CFG.extra)*(a*k*(1-f)+(1-a)*(1-c))*(1-P.imposto/100)-P.custoNoite-(P.custoLimpeza-CFG.limpeza)/Math.max(1,P.estadia);
+  return {N,A,B:sum(M,'bruto'),S:sum(M,'sobra'),T:sum(M,'taxas'),C:sum(M,'custos'),be:(P.fixoMes+P.midia)/Math.max(1,netNight)}}
+function renderProj(){
+  const M=project(SC),R=project('R'),s=stats(M),r=stats(R);
+  $('projK').innerHTML=[[Math.round(s.N),'noites vendidas'],[pct(s.N/365),'ocupação do ano'],[brl(s.A),'diária média (preço do site)'],[mil(s.B),'receita bruta'],[mil(s.S),'sobra depois de taxas e custos']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const mx=Math.max(...M.map(x=>x.bruto))*1.12;
+  $('projCols').innerHTML=M.map((x,i)=>`<div class="col" title="${MES[i]}: receita bruta ${brl(x.bruto)}; sobra ${brl(x.sobra)}"><span style="bottom:${x.bruto/mx*100}%;top:auto;transform:translateY(-4px)">${(x.bruto/1000).toFixed(1).replace('.',',')}k</span><i class="us" style="height:${x.bruto/mx*100}%"></i><i class="rs" style="bottom:${Math.max(0,x.sobra)/mx*100}%"></i></div>`).join('');
+  $('projMl').innerHTML=MES.map(m=>`<span>${m}</span>`).join('');
+  $('projTable').tBodies[0].innerHTML=M.map((x,i)=>`<tr><td>${MES[i]}</td><td class="r">${x.n.toFixed(1).replace('.',',')}</td><td class="r">${pct(x.n/x.dias)}</td><td class="r">${brl(x.adr)}</td><td class="r">${brl(x.bruto)}</td><td class="r">−${brl(x.taxas)}</td><td class="r">−${brl(x.custos)}</td><td class="r"><b>${brl(x.sobra)}</b></td></tr>`).join('');
+  $('projTable').tFoot.innerHTML=`<tr><th>Ano</th><th class="r">${Math.round(s.N)}</th><th class="r">${pct(s.N/365)}</th><th class="r">${brl(s.A)}</th><th class="r">${brl(s.B)}</th><th class="r">−${brl(s.T)}</th><th class="r">−${brl(s.C)}</th><th class="r">${brl(s.S)}</th></tr>`;
+  const FL=[['Airbnb (16% das reservas de lá)',sum(M,'airbnb')],['Cartão nas reservas diretas',sum(M,'cartao')],['Limpeza e lavanderia',sum(M,'limpC')],['Energia, água, gás e amenities',sum(M,'cons')],['Internet, manutenção e energia base',sum(M,'fixo')],['Mídia (Instagram)',sum(M,'midia')],['Imposto',sum(M,'imp')],['Sobra',s.S]];
+  const fm=Math.max(...FL.map(x=>x[1]),1);
+  $('flow').innerHTML=`<div class="fr s"><span><b style="text-align:left;font-weight:600">Receita bruta</b></span><div class="fb" style="width:100%"></div><b>${brl(s.B)}</b></div>`+FL.filter(x=>x[1]>0||x[0]==='Sobra').map((x,i)=>`<div class="fr ${x[0]==='Sobra'?'s':''}"><span>${x[0]}</span><div class="fb" style="width:${Math.max(1,x[1]/s.B*100)}%"></div><b>${brl(x[1])}</b></div>`).join('');
+  const cnt={};for(const[,t]of NIGHTS27){const g=TI[t].oc;cnt[g]=(cnt[g]||0)+1}
+  document.querySelectorAll('[data-cnt]').forEach(el=>el.textContent=cnt[el.dataset.cnt]||0);
+  $('hNoites').textContent=Math.round(r.N);$('hOcup').textContent=pct(r.N/365);$('hSobra').textContent=mil(r.S);
+  $('kBruto').textContent=mil(r.B);$('kRes').textContent=mil(r.S);$('kAdr').textContent=brl(r.A);$('kBe').textContent=Math.ceil(r.be)+' noites';
+  $('rOc').textContent=pct(r.N/365);
+  renderPace(R);
+}
+function buildPrem(){
+  $('ocTable').tBodies[0].innerHTML=OCK.map(([k,n])=>`<tr><td>${n}</td><td class="r" data-cnt="${k}"></td>${['C','R','O'].map(s=>`<td class="r"><input class="edit" type="number" min="0" max="100" step="1" inputmode="numeric" data-k="ocup.${s}.${k}" aria-label="${n}, cenário ${s==='C'?'conservador':s==='R'?'realista':'otimista'} (%)"></td>`).join('')}</tr>`).join('');
+  $('premIn').innerHTML=PRM.map(([k,n,st])=>`<div><label for="p_${k}">${n}</label><input class="edit" id="p_${k}" type="number" min="0" step="${st}" inputmode="decimal" data-k="p.${k}"></div>`).join('');
+}
+$('scen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SC=b.dataset.s;$('scen').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderProj()});
+
+/* ---------- Operação ---------- */
+const CKS=[['pendente','Pendente'],['andamento','Em andamento'],['concluido','Concluído'],['nao','Não se aplica']];
+function ckStatus(id){const d=CKDEF.find(x=>x[0]===id);return (CK[id]&&CK[id].status)||d[5]}
+function renderCk(){
+  const order={critica:0,alta:1};
+  const rows=[...CKDEF].sort((a,b)=>order[a[4]]-order[b[4]]);
+  const done=CKDEF.filter(d=>['concluido','nao'].includes(ckStatus(d[0]))).length;
+  const crit=CKDEF.filter(d=>d[4]==='critica'&&!['concluido','nao'].includes(ckStatus(d[0]))).length;
+  $('ckTxt').textContent=`${done} de ${CKDEF.length} itens resolvidos · ${crit} crítico${crit===1?'':'s'} em aberto`;
+  $('ckBar').style.width=(done/CKDEF.length*100)+'%';
+  $('ckList').innerHTML=rows.map(d=>{const st=ckStatus(d[0]);return `<div class="ck ${st==='concluido'?'done':''}"><div><span class="cat">${d[1]} · ${d[4]==='critica'?'crítico':'importante'}</span><h4>${d[2]}</h4><p>${d[3]}</p></div><select class="edit" data-ck="${d[0]}" aria-label="Status: ${d[2]}">${CKS.map(o=>`<option value="${o[0]}" ${o[0]===st?'selected':''}>${o[1]}</option>`).join('')}</select></div>`}).join('');
+}
+$('ckList').addEventListener('change',async e=>{const s=e.target.closest('[data-ck]');if(!s)return;const id=s.dataset.ck;CK[id]={status:s.value};renderCk();
+  if(db){try{await db.doc('checklist/'+id).set({status:s.value})}catch(err){handleErr(err)}}else saveLocal()});
+
+/* ---------- Reservas ---------- */
+const nightsOf=r=>Math.max(0,Math.round((parse(r.saida)-parse(r.entrada))/864e5));
+const netOf=r=>r.canal==='Airbnb'?r.valor*(1-CFG.p.taxaAirbnb/100):r.canal==='Booking'?r.valor*.85:r.valor*(1-CFG.p.taxaCartao/100);
+function renderRes(){
+  const rows=[...RES].sort((a,b)=>String(a.entrada).localeCompare(String(b.entrada)));
+  $('resTable').tBodies[0].innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(fmtY(r.entrada))}${r.cidade||r.origem||r.obs?`<br><span class="note">${esc([r.cidade,r.origem,r.obs].filter(Boolean).join(' · '))}</span>`:''}</td><td>${nightsOf(r)}</td><td>${esc(r.hospedes)}</td><td>${esc(r.canal)}</td><td class="r">${brl(+r.valor||0)}</td><td class="r">${brl(netOf(r)||0)}</td><td><button class="x edit" type="button" data-del="reservas" data-id="${esc(r.id)}" aria-label="Apagar reserva de ${esc(fmtY(r.entrada))}">×</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">Nenhuma reserva registrada ainda.</td></tr>';
+}
+function renderPace(R){
+  const sold=Array(12).fill(0);let n27=0,v27=0;
+  for(const r of RES){if(!r.entrada||!r.saida)continue;const nn=nightsOf(r);if(!nn)continue;const per=netOf(r)/nn;
+    for(let d=r.entrada;d<r.saida;d=add(d,1))if(d.startsWith('2027')){sold[+d.slice(5,7)-1]++;n27++;v27+=per}}
+  $('pace').innerHTML=R.map((x,i)=>{const p=x.n?Math.min(100,sold[i]/x.n*100):0;return `<div title="${MES[i]}: ${sold[i]} de ${Math.round(x.n)} noites"><div class="tk"><i style="height:${p}%"></i></div>${MES[i]}<br><b>${sold[i]}/${Math.round(x.n)}</b></div>`}).join('');
+  const NR=Math.round(sum(R,'n'));
+  $('paceTxt').textContent=`2027: ${n27} de ${NR} noites da meta realista já vendidas (${NR?Math.round(n27/NR*100):0}%), com ${brl(v27)} líquidos.`;
+}
+const WLS=['A contatar','Contatado','Reservou','Sem interesse'];
+function renderWl(){
+  const rows=[...WL].sort((a,b)=>String(a.criado||'').localeCompare(String(b.criado||''))||String(a.nome).localeCompare(String(b.nome)));
+  const res=WL.filter(w=>w.status==='Reservou').length;
+  $('wlTxt').textContent=WL.length?`${WL.length} interessados · ${res} reservaram (${Math.round(res/WL.length*100)}%) · meta: metade da lista`:'';
+  $('wlTable').tBodies[0].innerHTML=rows.length?rows.map(w=>`<tr><td>${esc(w.nome)}</td><td>${esc(w.data?fmtY(w.data):'—')}</td><td>${esc(w.noites||'—')}</td><td><select class="edit" data-wl="${esc(w.id)}" aria-label="Status de ${esc(w.nome)}">${WLS.map(s=>`<option ${s===w.status?'selected':''}>${s}</option>`).join('')}</select></td><td>${esc(w.obs)}</td><td><button class="x edit" type="button" data-del="espera" data-id="${esc(w.id)}" aria-label="Apagar ${esc(w.nome)}">×</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Nenhum interessado registrado.</td></tr>';
+}
+$('wlTable').addEventListener('change',async e=>{const s=e.target.closest('[data-wl]');if(!s)return;const w=WL.find(x=>x.id===s.dataset.wl);if(!w)return;w.status=s.value;renderWl();
+  if(db&&!w.id.startsWith('l')){const {id,...rest}=w;try{await db.doc('espera/'+id).set(rest)}catch(err){handleErr(err)}}else saveLocal()});
+function renderMon(){
+  const rows=[...MON].sort((a,b)=>String(b.criado||'').localeCompare(String(a.criado||'')));
+  $('monTable').tBodies[0].innerHTML=rows.length?rows.map(m=>`<tr><td>${esc(fmtY(m.criado||TODAY))}</td><td>${esc(m.concorrente)}</td><td>${esc(fmtY(m.data))}</td><td class="r">${brl((+m.preco||0)/Math.max(1,+m.noites||1))}</td><td>${esc(m.canal)}</td><td>${esc(m.obs)}</td><td><button class="x edit" type="button" data-del="monitor" data-id="${esc(m.id)}" aria-label="Apagar cotação">×</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">Nenhuma cotação anotada ainda. Sugestão: toda segunda, cotar o próximo sábado e o próximo feriado.</td></tr>';
+}
+
+/* ---------- Tudo que depende da configuração ---------- */
+function renderDerived(){
+  $('hSem').textContent=brl(CFG.precos.semana);$('hFds').textContent=brl(CFG.precos.fds);
+  $('rTab').textContent=`R$ ${CFG.precos.semana} / ${CFG.precos.fds}`;$('rExtra').textContent=brl(CFG.extra);$('rF6').textContent=brl(CFG.precos.fds+4*CFG.extra);
+  $('rMk').textContent='+'+CFG.p.markup+'%';$('rTx').textContent=CFG.p.taxaAirbnb+'%';$('rLanc').textContent=brl(CFG.precos.lancamento);
+  renderPrecos();renderCal();renderComp();renderCalc();renderProj();renderRes();
+}
+
+/* ---------- Dados: salvar e sincronizar ---------- */
+const LK='vc-painel-v2';
+function local(){try{return JSON.parse(localStorage.getItem(LK)||'null')}catch(e){return null}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({cfg:CFG,res:RES,mon:MON,wl:WL,ck:CK}))}catch(e){}}
+function status(t,cls){const s=$('sync');s.className=cls||'';s.querySelector('span').textContent=t}
+let saveT=null,saving=false,again=false;
+function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(saveCfg,900)}
+async function saveCfg(){
+  if(!db){saveLocal();status('Salvo neste navegador','warn');return}
+  if(saving){again=true;return}saving=true;status('Salvando…');
+  try{await db.doc('painel/config').set({...clone(CFG),atualizado:new Date().toISOString()});status('Salvo · compartilhado','ok')}
+  catch(e){handleErr(e)}
+  saving=false;if(again){again=false;saveCfg()}
+}
+function handleErr(e){if(e&&e.code==='invalid_argument'){canWrite=false;document.body.classList.add('ro');status('Só leitura: você pode ver, mas não editar','warn')}else status('Não foi possível salvar agora. Tente de novo.','warn')}
+document.addEventListener('input',e=>{const i=e.target.closest('[data-k]');if(!i||!canWrite)return;const v=parseFloat(String(i.value).replace(',','.'));if(!isFinite(v))return;setP(CFG,i.dataset.k,v);renderDerived();scheduleSave()});
+$('resetP').addEventListener('click',()=>{CFG.precos=clone(DEF.precos);CFG.extra=DEF.extra;CFG.limpeza=DEF.limpeza;CFG.p.markup=DEF.p.markup;CFG.p.taxaAirbnb=DEF.p.taxaAirbnb;fillInputs();renderDerived();scheduleSave()});
+$('resetO').addEventListener('click',()=>{CFG.ocup=clone(DEF.ocup);const keep={markup:CFG.p.markup,taxaAirbnb:CFG.p.taxaAirbnb};CFG.p={...clone(DEF.p),...keep};fillInputs();renderDerived();scheduleSave()});
+
+async function addDoc(col,obj,list,msgEl,okMsg){
+  if(db){try{await db.collection(col).add(obj);if(msgEl)msgEl.textContent=okMsg;return true}catch(err){handleErr(err);return false}}
+  obj.id='l'+Date.now();list.push(obj);saveLocal();renderDerived();renderWl();renderMon();if(msgEl)msgEl.textContent=okMsg+' (só neste navegador)';return true;
+}
+$('fRes').addEventListener('submit',async e=>{e.preventDefault();
+  const r={entrada:$('rIn').value,saida:$('rOut').value,hospedes:+$('rG').value||2,canal:$('rCh').value,valor:+$('rV').value||0,cidade:$('rCity').value.trim(),origem:$('rSrc').value,obs:$('rObs').value.trim(),criado:TODAY};
+  if(!r.entrada||!r.saida||r.saida<=r.entrada){$('resMsg').textContent='A saída precisa ser depois da entrada.';return}
+  const bk=bookedSet();for(let d=r.entrada;d<r.saida;d=add(d,1))if(bk.has(d)){$('resMsg').textContent=`A noite de ${fmtY(d)} já tem reserva. Confira antes de salvar.`;return}
+  if(await addDoc('reservas',r,RES,$('resMsg'),'Reserva adicionada.')){e.target.reset();$('rG').value=2}
+});
+$('fWl').addEventListener('submit',async e=>{e.preventDefault();
+  const w={nome:$('wN').value.trim(),data:$('wD').value,noites:+$('wNt').value||'',status:'A contatar',obs:$('wObs').value.trim(),criado:TODAY};
+  if(!w.nome)return;if(await addDoc('espera',w,WL,null,'')){e.target.reset();$('wNt').value=2}
+});
+$('fMon').addEventListener('submit',async e=>{e.preventDefault();
+  const m={concorrente:$('mC').value.trim(),data:$('mD').value,noites:+$('mN').value||1,preco:+$('mP').value||0,canal:$('mCh').value,obs:$('mObs').value.trim(),criado:TODAY};
+  if(!m.concorrente||!m.data)return;if(await addDoc('monitor',m,MON,null,'')){e.target.reset();$('mN').value=1}
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;const col=b.dataset.del,id=b.dataset.id;
+  if(db&&!id.startsWith('l')){try{await db.doc(col+'/'+id).delete()}catch(err){handleErr(err)}return}
+  if(col==='reservas')RES=RES.filter(x=>x.id!==id);else if(col==='monitor')MON=MON.filter(x=>x.id!==id);else WL=WL.filter(x=>x.id!==id);
+  saveLocal();renderDerived();renderWl();renderMon();
+});
+
+/* ---------- Início ---------- */
+buildTiers();buildPrem();route();
+const L=local();if(L){CFG=merge(DEF,L.cfg);RES=Array.isArray(L.res)?L.res:[];MON=Array.isArray(L.mon)?L.mon:[];WL=Array.isArray(L.wl)?L.wl:[];CK=L.ck&&typeof L.ck==='object'?L.ck:{}}
+fillInputs();renderDerived();renderEvents();renderCk();renderWl();renderMon();
+const loadT=setTimeout(()=>{if(!db)status('Sem conexão com o banco: edições ficam só neste navegador','warn')},10000);
+(async()=>{
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){clearTimeout(loadT);status('Edições ficam só neste navegador','warn');return}
+  let got=false;
+  const slow=setTimeout(()=>{if(!got)status('Dados ainda não carregaram; podem estar desatualizados','warn')},10000);
+  db.doc('painel/config').onSnapshot(s=>{
+    if(s.exists)CFG=merge(DEF,s.data());
+    if(!s.metadata.fromCache){got=true;clearTimeout(slow);clearTimeout(loadT);status('Conectado · dados compartilhados','ok')}
+    fillInputs();renderDerived();
+  },()=>{clearTimeout(slow);status('Não foi possível ler os dados salvos','warn')});
+  db.collection('reservas').onSnapshot(q=>{RES=q.docs.map(d=>({...d.data(),id:d.id}));renderDerived()},()=>{});
+  db.collection('monitor').onSnapshot(q=>{MON=q.docs.map(d=>({...d.data(),id:d.id}));renderMon()},()=>{});
+  db.collection('espera').onSnapshot(q=>{WL=q.docs.map(d=>({...d.data(),id:d.id}));renderWl()},()=>{});
+  db.collection('checklist').onSnapshot(q=>{const o={};for(const d of q.docs)o[d.id]=d.data();CK=o;renderCk()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
